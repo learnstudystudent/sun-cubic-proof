@@ -1,0 +1,35 @@
+Metadata {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9', 'version': '4.36.0'}}
+SHA256 1bf57bb7d978010c90641ea270c0a58003bdf0cb3b199b6009608fdb04cb4eeb bytes 241702455 lines 4866038
+Declarations {'inductive': 401, 'def': 2714, 'quot': 4, 'thm': 5542, 'axiom': 3, 'opaque': 2}
+Requested targets ['Paper.greatest', 'Paper.main', 'Sharpness.above_cubic', 'SunCubic.sun_cubic', 'SunCubic.sun_cubic_strict', 'SunCubic.sun_cubic_zero', 'sun_cubic_explicit']
+Axioms ['Classical.choice', 'Quot.sound', 'propext']
+PASS: seven target names and exactly three expected axioms.
+Running leanchecker
+Lean default kernel accepts the solution
+leanchecker exit 0
+Running leanchecker-paranoid
+Lean default kernel accepts the solution
+leanchecker-paranoid exit 0
+Running con-ron
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 8662 declarations (--verified)
+con-ron exit 0
+Running con-leche
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: accepted 8662 declarations (--verified)
+con-leche exit 0
+Running nanoda_bin
+nanoda_bin exit 0
+Running lean4lean
+[anonymous]:thmDecl SunCubic.tabL_id: lean4lean took 1675
+[anonymous]:thmDecl SunCubic.tabB_id: lean4lean took 1606
+[anonymous]:thmDecl SunCubic.tabA_id: lean4lean took 1367
+[anonymous]:thmDecl SunCubic.tabM_id: lean4lean took 1032
+[anonymous]:thmDecl SunCubic.tabC_id: lean4lean took 1567
+[anonymous]:thmDecl SunCubic.residual_eq: lean4lean took 2623
+[anonymous]:thmDecl SunCubic.edge_identity: lean4lean took 6310
+checked 8663 declarations
+lean4lean exit 0
+PASS: six checker runs on one seven-target export.

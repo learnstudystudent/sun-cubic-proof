@@ -1,0 +1,914 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=31mm,right=31mm,top=30mm,bottom=30mm,headheight=14pt,headsep=14pt,footskip=26pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,fancyvrb}
+\usepackage[unicode=true,pdfencoding=auto]{hyperref}
+\definecolor{ink}{RGB}{18,43,62}
+\definecolor{link}{RGB}{0,84,90}
+\hypersetup{colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+pdftitle={Strict coefficientwise log-convexity for cubic rising-binomial polynomials},
+pdfauthor={},pdfsubject={Combinatorial inequalities and finite summation}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape Cubic rising-binomial polynomials}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\coeff}[1]{[q^{#1}]}
+\newcommand{\bn}[2]{\binom{#1}{#2}}
+\newcommand{\argm}{\mathop{\rm arg\,max}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\norm}[1]{\lVert #1\rVert_1}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\fig}[1]{\textup{#1}}
+\newcommand{\bed}{\begin{aligned}}
+\newcommand{\eed}{\end{aligned}}
+\newcommand{\tfracone}{\tfrac12}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.7em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\allowdisplaybreaks[1]
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Strict coefficientwise log-convexity for\\[4pt]
+cubic rising-binomial polynomials\par}
+\vspace{10pt}
+{\small\scshape Anonymous manuscript}
+\end{center}
+\begin{abstract}
+Let \(R_n(q)=\sum_{k=0}^n\binom{n+k}{k}^3q^k\).
+For \(n\ge1\) we prove that the coefficient of \(q^j\) in
+\(R_{n-1}R_{n+1}-R_n^2\) is strictly positive for \(1\le j\le 2n\)
+and zero otherwise. This settles the cubic case of the rising-binomial
+assertion in Sun's Conjecture~1.1(i). The symmetrized product difference
+can be negative near the middle of a convolution. We add a discrete
+difference determined by a cubic polynomial. The remaining summand is
+positive, and the terms left at the two truncated endpoints have a
+positive combined contribution. Three fixed polynomial expansions
+certify these signs. We give a self-contained integer calculation for
+the expansions. For every integer exponent \(m\ge4\) the coefficient of
+\(q^2\) is negative for all \(n\ge23\), so three is the largest admissible
+integer exponent. We formalize both results in Lean.
+For positive real \(q\) we also determine the limit of the increasing
+ratios \(R_{n+1}(q)/R_n(q)\), with a change of formula at \(q=1/8\).
+\end{abstract}
+
+\noindent\textit{Keywords.} \(q\)-log-convexity, binomial coefficients, telescoping sums, positivity.\\
+\textit{2020 Mathematics Subject Classification.} Primary 05A20. Secondary 05A10, 05A19.
+
+\section{Introduction}\label{sec:intro}
+For two polynomials \(U,V\in\R[q]\), write \(U\preceq V\) if every
+coefficient of \(V-U\) is nonnegative. A sequence \((P_n)_{n\ge0}\)
+is \(q\)-log-convex if \(P_n^2\preceq P_{n-1}P_{n+1}\) for every \(n\ge1\).
+Sun~\cite[Conjecture~1.1(i)]{sun} asked whether this holds for
+\[
+  R^{(m)}_n(q)=\sum_{k=0}^n\bn{n+k}{k}^{m}q^k
+  \qquad (m\ge2).
+\]
+Throughout the paper we use the abbreviations
+\[
+ R_n=R_n^{(3)},\qquad D_n=R_{n-1}R_{n+1}-R_n^2,\qquad c_{n,j}=\coeff{j}D_n .
+\]
+\begin{theorem}\label{thm:main}
+For all integers \(n\ge1\) and \(j\ge0\),
+\begin{align*}
+ c_{n,j}>0 &\quad\Longleftrightarrow\quad 1\le j\le 2n,\\
+ c_{n,j}=0 &\quad\Longleftrightarrow\quad j=0\ \text{or}\ j>2n.
+\end{align*}
+In particular, the cubic rising-binomial polynomials are \(q\)-log-convex.
+\end{theorem}
+
+The exponent matters. In answer to Sun's question~\cite{mo},
+Zhou~\cite{zhou} found the coefficient \(-499140\) at \(m=5,n=7,j=2\).
+Appendix~\ref{app:high} proves that \(n\ge23\) suffices for failure
+at every \(m\ge4\). Sun's other array \(\binom nk^3\) is a separate problem.
+
+
+\newpage
+\subsection{The role of truncation}
+Chen, Tang, Wang and Yang~\cite{chen} proved \(q\)-log-convexity for
+the type B Narayana polynomials \(\sum_k\binom nk^2q^k\).
+Dou and Ren~\cite{dou} used self-reciprocity to study another of Sun's
+polynomial families. Here \(R_n\) has constant term 1 and leading
+coefficient \(\binom{2n}{n}^3\), so its coefficients lack this symmetry.
+Reflection is still available \emph{within a convolution}, provided
+the endpoints are chosen carefully.
+
+For example, in \(c_{6,7}\) the symmetric pair of indices \(3,4\)
+contributes \(-1\,210\,301\,568\,000\) before our correction, although
+\(c_{6,7}=398\,413\,378\,944\). A termwise comparison fails even after
+pairing. We use a telescoping certificate in the spirit of Wilf and
+Zeilberger~\cite{wz}. We choose the difference so that a positive
+remainder survives. On a shortened interval the difference contributes a
+boundary term, and its sign constrains the choice of certificate just as
+strongly as the sign in the interior.
+
+Sections~\ref{sec:conv}--\ref{sec:boundary} reduce the theorem to three
+finite sign checks. Section~\ref{sec:calculation} proves them by exact
+integer arithmetic. Section~\ref{sec:design} explains how to find the
+cubic and the square that enter the argument. The proof of
+Theorem~\ref{thm:main} is independent of this explanation.
+
+\section{A common weight for the two convolutions}\label{sec:conv}
+Fix \(n\ge1\). To separate the binomial identities from the limits of
+summation, put
+\[
+ u_s(k)=\bn{s+k}{k}\quad(s,k\ge0),\qquad B_k=u_{n-1}(k).
+\]
+These numbers are defined even for \(k>s\). Put
+\begin{equation}\label{eq:products}
+ W_{k,\ell}=(B_kB_\ell)^3,\quad
+ A_{k,\ell}=(B_k u_{n+1}(\ell))^3,\quad
+ C_{k,\ell}=(u_n(k)u_n(\ell))^3.
+\end{equation}
+Each weight \(W_{k,\ell}\) is positive. Multiplication of the truncated
+polynomials gives
+\begin{equation}\label{eq:coeff}
+ c_{n,j}=\sum_{k=\max(0,j-n-1)}^{\min(n-1,j)}A_{k,j-k}
+       -\sum_{k=\max(0,j-n)}^{\min(n,j)}C_{k,j-k}.
+\end{equation}
+Indeed, for the first product \(0\le k\le n-1\) and \(0\le j-k\le n+1\).
+For the second, both indices lie between 0 and \(n\). An empty sum is zero.
+
+For the moment take \(1\le j\le2n\) and \(k+\ell=j\). Define
+\begin{equation}\label{eq:hd}
+ h=\frac j2,\qquad d=\frac{k-\ell}{2},\qquad a=n+h,\qquad L=n^6(n+1)^3.
+\end{equation}
+Thus \(k=h+d\), \(\ell=h-d\). The variables \(h,d\) may be half-integers.
+Cancellation of factorials yields
+\begin{align}
+ n u_n(k)&=(n+k)B_k,\label{eq:binom}\\
+ n(n+1)u_{n+1}(k)&=(n+k)(n+k+1)B_k,\label{eq:binom2}\\
+ (k+1)B_{k+1}&=(n+k)B_k.\label{eq:adjacent}
+\end{align}
+For example, the quotient \(u_{n+1}(k)/B_k\) is
+\((n+k+1)!(n-1)!/((n+1)!(n+k-1)!)\), which gives~\eqref{eq:binom2}.
+
+Let \(f(t)=(t(t+1))^3\) and
+\begin{equation}\label{eq:g}
+ g(d)=n^3\big(f(a+d)+f(a-d)\big)-2(n+1)^3(a^2-d^2)^3.
+\end{equation}
+Using~\eqref{eq:binom} and~\eqref{eq:binom2} we obtain
+\[
+ LA_{k,\ell}=W_{k,\ell}n^3 f(n+\ell),\qquad
+ LC_{k,\ell}=W_{k,\ell}(n+1)^3\big((n+k)(n+\ell)\big)^3 .
+\]
+Since \(n+k=a+d\) and \(n+\ell=a-d\), it follows that
+\begin{equation}\label{eq:symm}
+ L\big(A_{k,\ell}+A_{\ell,k}-2C_{k,\ell}\big)=W_{k,\ell}g(d).
+\end{equation}
+Only the expression on the left has been paired. The two ranges
+in~\eqref{eq:coeff} have yet to be reconciled.
+
+\section{A discrete difference and its positive remainder}\label{sec:diff}
+Write
+\begin{equation}\label{eq:bc}
+ b=(n+k)\ell=(a+d)(h-d),\qquad
+ c=(n+\ell)k=(a-d)(h+d).
+\end{equation}
+For any odd polynomial \(F\), with \(n,h\) held fixed, define
+\[
+ H_k=W_{k,\ell}c^3F(2d-1)\quad(0\le k\le j),\qquad H_{j+1}=0 .
+\]
+We have \(H_0=0\). When \(\ell\ge1\), two uses of~\eqref{eq:adjacent}
+give
+\[
+ B_{k+1}B_{\ell-1}(k+1)(n+\ell-1)=B_kB_\ell(n+k)\ell.
+\]
+The shift \((k,\ell)\mapsto(k+1,\ell-1)\) replaces \(d\) by \(d+1\).
+Cubing the last identity thus gives
+\begin{equation}\label{eq:next}
+ H_{k+1}=W_{k,\ell}b^3F(2d+1).
+\end{equation}
+For \(k=j\) the right side vanishes because \(\ell=0\), so this endpoint
+is included without using \(B_{-1}\).
+
+\subsection{The cubic}
+Set
+\begin{align}
+ u&=(n+1)a,\qquad v=n(a+1),\qquad T=u^2+uv+v^2,\notag\\
+ P&=24h^4n^2a^2,\qquad N=LP,\qquad
+ J=-3h^3+7h^2n+3hn^2-5n^3.\label{eq:parameters}
+\end{align}
+In particular \(T,P,N>0\). We take
+\begin{equation}\label{eq:F}
+ F(y)=Ty\big(24h^2n^2a^2+2ha^4+nJ(y^2-1)\big)
+\end{equation}
+and define
+\begin{equation}\label{eq:E}
+ E(h,n,d)=Pg(d)+b^3F(2d+1)-c^3F(2d-1).
+\end{equation}
+Equations~\eqref{eq:symm} and~\eqref{eq:next} imply the identity
+\begin{equation}\label{eq:mainid}
+ W_{k,\ell}E(h,n,d)
+   =N\big(A_{k,\ell}+A_{\ell,k}-2C_{k,\ell}\big)+H_{k+1}-H_k .
+\end{equation}
+
+\begin{lemma}\label{lem:inside}
+If \(k,\ell\) are integers in \([0,n]\) and \(k+\ell>0\), then
+\(E((k+\ell)/2,n,(k-\ell)/2)>0\).
+\end{lemma}
+\begin{proof}
+Changing \(d\) to \(-d\) interchanges \(b,c\). By oddness of \(F\),
+\(E\) is even in \(d\). At the centre \(u-v=h\), whence
+\(g(0)=2a^3(v^3-u^3)=-2ha^3T\). Thus
+\[
+ E(h,n,0)=-2Pha^3T+2(ah)^3 T(24h^2n^2a^2+2ha^4)
+          =4h^4a^7T>0.
+\]
+Introduce the polynomial
+\begin{equation}\label{eq:Q}
+ S=4h^2a^7T(h-3d^2)^2,\qquad
+ Q(h,n,d)=\frac{E(h,n,d)-S}{4d^2}.
+\end{equation}
+The numerator is even and has zero constant term in \(d\).
+Consequently \(Q\in\Q[h,n,d]\). The identity \(E=S+4d^2Q\) holds
+also at \(d=0\).
+
+By symmetry it remains to take \(k>\ell\). Put \(X=\ell\) and
+\(Y=n-k\). If \(k-\ell=1\), then \(d=1/2\). Otherwise put
+\(Z=d-1\ge0\). These two substitutions give respectively
+\begin{align}
+ Q_1(X,Y)&=2^{15}Q(X+\tfrac12,X+Y+1,\tfrac12),\label{eq:q1}\\
+ Q_2(X,Y,Z)&=2^{15}Q(X+Z+1,X+Y+2Z+2,Z+1).\label{eq:q2}
+\end{align}
+The integer calculation in Section~\ref{sec:calculation} establishes that
+all coefficients in both polynomials are nonnegative and that their
+constant terms are \(9\,820\,764\) and \(90\,593\,427\,456\).
+As all the new variables are nonnegative, \(Q>0\). Together with
+\(S\ge0\) and \(d>0\), this proves the lemma.
+\end{proof}
+
+
+\section{The two endpoints of the truncated sum}\label{sec:boundary}
+For integers \(0\le p\le r\) with \(p+r=j+1\), put
+\(I=\{p,\ldots,r-1\}\). In sums indexed by \(k\in I\) write
+\(\ell=j-k\), \(d=k-h\). Reflection \(k\mapsto j-k\) permutes \(I\), since
+it interchanges the first and last elements if \(I\) is nonempty.
+Summing~\eqref{eq:mainid} and using \(C_{k,\ell}=C_{\ell,k}\) gives
+\begin{equation}\label{eq:block}
+ 2N\sum_{k\in I}(A_{k,\ell}-C_{k,\ell})
+ =\sum_{k\in I}W_{k,\ell}E(h,n,d)-H_r+H_p .
+\end{equation}
+When \(p=r\) both sides vanish.
+
+\subsection{The common range}
+For \(1\le j<n\), both sums in~\eqref{eq:coeff} use the indices
+\(0,\ldots,j\). Take \(p=0\) and \(r=j+1\). Since \(H_0=H_{j+1}=0\),
+\[
+ 2N c_{n,j}=\sum_{k=0}^{j} W_{k,j-k}E(h,n,k-h)>0
+\]
+by Lemma~\ref{lem:inside}. This proves strict positivity in the common range.
+
+\subsection{The shortened range}
+Now suppose \(n\ge2\) and \(j=n+x\) with \(0\le x<n\). The two
+intervals in~\eqref{eq:coeff} are
+\(\{\max(0,x-1),\ldots,n-1\}\) and \(\{x,\ldots,n\}\).
+Their common \emph{reflection-invariant} interior is
+\(I=\{x+1,\ldots,n-1\}\). Removing this interior leaves
+\begin{align}
+ c_{n,j}&=\sum_{k\in I}(A_{k,\ell}-C_{k,\ell})+U,\label{eq:short}\\
+ U&=A_{x,n}+V-2C_{n,x},\qquad
+ V=\begin{cases}0&x=0,\\ A_{x-1,n+1}&x\ge1.\end{cases}\label{eq:UV}
+\end{align}
+In particular the two deleted terms from the second product are equal.
+Using~\eqref{eq:next} at \(k=x\) and then oddness of \(F\) gives
+\[
+ H_{x+1}=W_{x,n}\big((n+x)n\big)^3 F(x-n+1)=-H_n .
+\]
+Hence~\eqref{eq:block} with \(p=x+1,\ r=n\) becomes
+\begin{equation}\label{eq:sumhigh}
+ Nc_{n,j}=\tfrac12\sum_{k\in I}W_{k,\ell}E(h,n,k-h)+(NU-H_n).
+\end{equation}
+If \(x=n-1\), the sum is empty and \(H_n=0\). A strict lower
+bound for the second term in~\eqref{eq:sumhigh} handles this case too.
+
+\begin{lemma}\label{lem:edge}
+For \(n\ge2\) and \(0\le x<n\) one has \(NU-H_n>0\).
+\end{lemma}
+\begin{proof}
+Write \(t=2h-1=n+x-1\). Here \(t\ge1\). Substituting
+\(n+x=2h\) into the product formulas of Section~\ref{sec:conv} gives
+\begin{align}
+ LA_{x,n}&=W_{n,x}n^3 f(2n),\notag\\
+ LC_{n,x}&=W_{n,x}(n+1)^3(4nh)^3,\notag\\
+ t^3LV&=W_{n,x}n^6\big(4(2n+1)x\big)^3.\label{eq:extra}
+\end{align}
+For the last identity, \(x=0\) makes both sides zero. If \(x\ge1\),
+then \(tB_{x-1}=xB_x\) by~\eqref{eq:adjacent}, and
+\[
+ u_{n+1}(n+1)=2u_{n+1}(n)=\frac{4(2n+1)}{n+1}B_n.
+\]
+The first equality follows from
+\(\binom{2n+2}{n+1}/\binom{2n+1}{n}=2\), and the second
+from~\eqref{eq:binom2}. Multiplying and cubing gives~\eqref{eq:extra}.
+
+Since \(H_n=W_{n,x}(2nh)^3 F(2(n-h)-1)\), we obtain
+\begin{equation}\label{eq:boundary}
+ t^3(NU-H_n)=W_{n,x}G(h,n),
+\end{equation}
+where \(x=2h-n\) in the following polynomial.
+\begin{equation}\label{eq:G}
+ \begin{aligned}
+ G(h,n)={}&t^3P\big(n^3 f(2n)-2(n+1)^3(4nh)^3\big)\\
+ &-t^3(2nh)^3 F(2(n-h)-1)+Pn^6\big(4(2n+1)x\big)^3 .
+ \end{aligned}
+\end{equation}
+Each term contains \(h^3n^2\), since \(P\) contains \(h^4n^2\).
+Put
+\begin{equation}\label{eq:q3}
+ B(h,n)=\frac{G(h,n)}{8h^3n^2},\qquad
+ Q_3(X,Y)=2^{15}B(X+Y+\tfrac12,X+2Y+1).
+\end{equation}
+The two-variable polynomial \(B\) is distinct from the numbers \(B_k\).
+Taking \(X=x,\ Y=(n-x-1)/2\) gives \(X,Y\ge0\) and \(X+2Y=n-1>0\).
+Section~\ref{sec:calculation} proves the coefficientwise bound
+\[
+ Q_3(X,Y)\ \succeq\ 268\,959\,744X^3+77\,856\,768Y^3 .
+\]
+At least one displayed cube is positive. Hence \(G>0\) and
+\eqref{eq:boundary} gives \(NU-H_n>0\).
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+The two lemmas and~\eqref{eq:sumhigh} give \(c_{n,j}>0\) in the
+shortened range. For \(j=2n\), put \(M_n=\binom{2n}{n}\).
+Only the leading terms contribute. Direct cancellation gives
+\[
+ \frac{M_{n-1}M_{n+1}}{M_n^2}
+ =\frac{n(2n+1)}{(n+1)(2n-1)}
+ =1+\frac{1}{(n+1)(2n-1)},
+\]
+so \(c_{n,2n}=(M_{n-1}M_{n+1})^3-M_n^6>0\).
+For \(n=1\) we have \(R_0=1,\ R_1=1+8q,\ R_2=1+27q+216q^2\), and
+\(D_1=11q+152q^2\). Finally \(c_{n,0}=1-1=0\) and both products
+have degree \(2n\). This covers all indices.
+\end{proof}
+
+\paragraph{An exact example.}
+For \(n=6,j=7\), the interior consists of \(2,3,4,5\).
+In Table~\ref{tab:sample} a pair contributes
+\(A_{k,\ell}+A_{\ell,k}-2C_{k,\ell}\) before the correction and
+\(W_{k,\ell}E/N\) afterwards. The boundary contributes \(U\)
+and then \(U-H_n/N\). Dividing the last column by 361 preserves
+the total and makes every group positive.
+\begin{table}[ht]
+\centering\small
+\caption{Redistribution of \(c_{6,7}\). The last column clears a common denominator.}
+\label{tab:sample}
+\begin{tabular}{lrr}
+\toprule
+Group & Original contribution & \(361\times\) corrected contribution\\
+\midrule
+\((2,5)\)&\(1\,018\,014\,165\,504\)&\(55\,014\,349\,807\,501\)\\
+\((3,4)\)&\(-1\,210\,301\,568\,000\)&\(26\,182\,107\,196\,000\)\\
+Boundary&\(590\,700\,781\,440\)&\(62\,630\,772\,795\,283\)\\
+\midrule
+Total&\(398\,413\,378\,944\)&\(143\,827\,229\,798\,784\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\section{Exact verification of the three sign tests}\label{sec:calculation}
+This section supplies the finite calculations used in
+Lemmas~\ref{lem:inside} and~\ref{lem:edge}. All three tests concern
+polynomials of bounded degree. Their variables represent arbitrary
+nonnegative indices, so this calculation places no upper bound on \(n\).
+
+\begin{proposition}\label{prop:tables}
+The polynomials in~\eqref{eq:q1}, \eqref{eq:q2} and~\eqref{eq:q3}
+have the coefficient data in Table~\ref{tab:signs}.
+In particular, none has a negative coefficient. In \(Q_3\) the coefficients of
+\(X^3\) and \(Y^3\) are \(268\,959\,744\) and \(77\,856\,768\).
+\end{proposition}
+\begin{table}[ht]
+\centering\small
+\caption{Exact sign checks. The minimum is over nonzero coefficients.}
+\label{tab:signs}
+\begin{tabular}{crrrr}
+\toprule
+Polynomial & Total degree & Nonzero terms & Minimum & Constant term\\
+\midrule
+\(Q_1\)&14&112&\(288\,768\)&\(9\,820\,764\)\\
+\(Q_2\)&15&768&\(393\,216\)&\(90\,593\,427\,456\)\\
+\(Q_3\)&15&125&\(77\,856\,768\)&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+We give a bounded integer calculation using Kronecker substitution.
+Appendix~\ref{app:code} contains all the code. For an alternative
+calculation by ordinary polynomial multiplication, represent each term
+by its exponent triple and coefficient. To multiply two such lists,
+add the exponent triples, multiply their coefficients and sum at
+equal triples. This is the procedure used in the supplementary
+\texttt{verify.py}.
+
+\emph{Integrality and degrees.}
+The difference \(E-S\) is a multiple of \(4d^2\) in \(\Z[h,n,d]\).
+The factor \(d^2\) was proved in Lemma~\ref{lem:inside}. For the
+factor 4, \(P,S\) are multiples of 4 and
+\((2d\pm1)^2-1\) is a multiple of 4. The remaining contribution
+is \(2ha^4T\{b^3(2d+1)-c^3(2d-1)\}\), also a multiple of 4
+because \(b-c=-2nd\).
+In \(G\) both \(P\) and \((2nh)^3\) are multiples of \(8h^3n^2\).
+It follows that \(Q,B\) have integer coefficients.
+Counting degrees in~\eqref{eq:E} and~\eqref{eq:G} gives
+\(\deg E,\deg S\le17\) and \(\deg G\le20\).
+Thus \(\deg Q,\deg B\le15\). The factor \(2^{15}\) clears
+all denominators from the half-integer substitutions.
+
+\emph{A bound that excludes carries.}
+For a polynomial \(p\), write \(\norm{p}\) for the sum of the
+absolute values of its coefficients. This norm is submultiplicative.
+Before substitution we have
+\[
+ \norm{a}\le2,\quad \norm{T}\le4^2+4\cdot3+3^2=37,\quad
+ \norm{P}\le96,\quad \norm{J}\le18,\quad
+ \norm{b},\norm{c}\le6.
+\]
+If \(\norm{y}\le w\), then
+\(\norm{F(y)}\le K(w)=37w(96+32+18(w^2+1))\).
+Also \(\norm{g}\le 2(3\cdot4)^3+2\cdot 2^3(4+1)^3=5456\).
+Consequently
+\begin{align*}
+ \norm{E-S}&\le96\cdot5456+2\cdot6^3K(3)+4\cdot2^7\cdot37\cdot16 < 2^{25},\\
+ \norm{G}&\le27\big(96(216+1024)+8K(5)\big)+96\cdot36^3<2^{25}.
+\end{align*}
+Here \(\norm{t}\le3\), \(\norm{2(n-h)-1}\le5\) and
+\(\norm{4(2n+1)(2h-n)}\le36\). Dividing by the indicated
+monomials cannot increase these bounds. In~\eqref{eq:q1}, \eqref{eq:q2} and~\eqref{eq:q3},
+each argument has norm at most 6, so every resulting coefficient
+has absolute value below \(2^{15}6^{15}2^{25}<2^{79}\).
+
+\emph{Encoding the exponents.}
+Set \(B_*=2^{96}\) and evaluate at
+\[
+ X=B_*,\qquad Y=B_*^{16},\qquad Z=B_*^{256}.
+\]
+A monomial \(X^iY^jZ^k\) becomes \(B_*^{\,i+16j+256k}\).
+The index lies in \([0,4095]\) and is injective on
+\(0\le i,j,k\le15\). Each coefficient lies strictly between
+\(-B_*/2\) and \(B_*/2\). Its signed residue modulo \(B_*\)
+therefore recovers the coefficient exactly. Subtract this residue
+and divide by \(B_*\), then repeat for the next index. Induction
+recovers every coefficient, including any that might have been negative.
+The final quotient must vanish.
+
+\emph{Scaling in the code.}
+The inputs \(H,N,D\) of \texttt{pack} stand for \(2h,2n,2d\).
+Here \(N\) is local to the code. The local \(F(y)\) equals
+\(2^{11}F(y/2)\) in the notation of~\eqref{eq:F}. For example,
+the factor \(2ha^4\) in the parentheses becomes \(4H(H+N)^4\)
+after scaling the parentheses by \(2^6\).
+The local \(E,S,G\) equal \(2^{17}E,2^{17}S,2^{20}G\), respectively.
+Dividing the first difference by \(4D^2\) and the last expression
+by \(8H^3N^2\) gives exactly \(2^{15}Q\) and \(2^{15}B\).
+The branch \(D=0\) selects the boundary calculation only.
+
+The loop in Appendix~\ref{app:code} checks each signed coefficient.
+The resulting counts, minima and constant terms give Table~\ref{tab:signs}.
+Indices 3 and 48 of the last expansion represent \(X^3\) and \(Y^3\).
+This completes the finite verification.
+\end{proof}
+
+
+\section{How to find the cubic correction}\label{sec:design}
+We explain the square in~\eqref{eq:Q} and the seemingly rigid
+coefficients in~\eqref{eq:F}. This discussion also gives a way to
+test a proposed correction before expanding all its coefficients.
+
+\subsection{Two constraints at the same scale}
+The correction at the centre depends only on \(F(1)\).
+An odd cubic has the form \(y(A+B(y^2-1))\), so \(B\) is free
+after \(F(1)\) has been chosen. In~\eqref{eq:F}, replace
+\(2ha^4\) by \(2\sigma ha^4\) and \(J\) by an unknown homogeneous
+cubic \(J_0(h,n)\). Denote the modified expressions by
+\(E_0,G_0\), and write \(\beta=J_0(1,1)\).
+
+Take \(h=s^2,\ n=s^2+zs,\ d=\rho s\), with \(z>0\) and
+\(0\le\rho<z\). The boundary expression uses \(x=2h-n=s^2-zs\).
+For rational \(z,\rho\) and sufficiently large integer multiples \(s\)
+of their denominators, these are admissible integral indices for both
+tests. With \(w=\rho^2\), expansion gives
+\begin{align}
+ [s^{30}]E_0&=768p(w),\qquad [s^{37}]G_0
+       =6144z\big(24-8\sigma+(2-\beta)z^2\big),\label{eq:asympt}\\
+ p(w)&=8\sigma+(3\beta-30-24\sigma)w+(78-3\beta)w^2.\notag
+\end{align}
+For clarity, direct degree counting alone would allow larger powers.
+To reproduce the cancellations, substitute the three expressions for
+\(h,n,d\) into~\eqref{eq:E} and~\eqref{eq:G} and use
+\[
+ a=2s^2+zs,\qquad
+ b=ah-nd-d^2,\qquad c=ah+nd-d^2,\qquad
+ J_0=s^6J_0(1,1+z/s).
+\]
+Collecting powers eliminates all terms above degrees 30 and 37,
+respectively. The script \texttt{motivation.py} checks this expansion
+with four independent coefficients for \(J_0\).
+
+For a correction of this form to make both expressions positive on
+the required domains, these leading coefficients must be nonnegative.
+By density this condition extends to real \(z,\rho\). Letting
+\(z\) grow in the boundary expression forces \(\beta\le2\).
+At \(w=1/3\), the interior test yields
+\(p(1/3)=2(\beta-2)/3\ge0\), so \(\beta=2\).
+A nonnegative polynomial with an interior zero has zero derivative
+there. Thus \(0=p'(1/3)=24(1-\sigma)\), forcing \(\sigma=1\).
+It follows that
+\[
+ p(w)=8(1-3w)^2.
+\]
+Since \(w=d^2/h\), this suggests the factor \((h-3d^2)^2\).
+The requirement of equality with \(E\) at \(d=0\) then fixes the
+prefactor in \(S\).
+
+\subsection{A choice away from the diagonal}
+Give \(h,n,d\) weights \(2,2,1\). With \(\sigma=1\), the coefficient
+of \(d^4\) in the weight-30 part of \(E_0\) is
+\[
+ 144h^2 n^4 a^4\big(-J_0+16h^2n+12hn^2-2n^3\big).
+\]
+Setting the parentheses equal to \(3a^3\) gives
+\(J_0=-3h^3+7h^2n+3hn^2-5n^3\), consistent with \(\beta=2\).
+For this choice, the whole weight-30 part is
+\[
+ 12h^2 n^2a^7\big((ah)^2-24h^2nd^2+36n^2d^4\big).
+\]
+The expression in parentheses equals
+\[
+ a^2(h-3d^2)^2+6h(n-h)^2d^2+9(n-h)(3n+h)d^4 .
+\]
+Every term is nonnegative for \(n\ge h\ge0\). This explains the
+choice of extension without claiming its uniqueness. The exact sign
+checks handle all lower weights and all finite indices.
+
+\section{An application to growth at positive arguments}\label{sec:limit}
+The truncation at \(k=n\) also appears in the ratio asymptotics.
+For example, at \(q=1\) the sequence \(R_n(1)\) begins
+\(1,9,244,9065\), and the consecutive ratios increase to \(64\).
+
+\begin{corollary}\label{cor:limit}
+For fixed real \(q>0\), the ratios \(R_{n+1}(q)/R_n(q)\), \(n\ge0\),
+are strictly increasing, and each is strictly less than their limit
+\[
+ \Lambda(q)=\begin{cases}
+ (1-q^{1/3})^{-3} & 0<q<1/8,\\
+ 64q & q\ge1/8 .
+ \end{cases}
+\]
+The two expressions agree at \(q=1/8\).
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:main} gives \(D_n(q)>0\) for \(q>0\).
+Division by \(R_{n-1}(q)R_n(q)>0\) proves strict increase.
+Write \(r=q^{1/3}\) and \(b_{n,k}=\binom{n+k}{k}r^k\).
+If \(M_n^*=\max_{0\le k\le n} b_{n,k}\), then
+\[
+ (M_n^*)^3\le R_n(q)\le(n+1)(M_n^*)^3.
+\]
+For \(1\le k\le n\) let \(p=k/(n+k)\). Consider a binomial random
+variable with \(n+k\) trials and success probability \(p\).
+\par
+Its mass at \(i\) is \(w_i=\binom{n+k}{i}p^i(1-p)^{n+k-i}\).
+The ratios \(w_{i+1}/w_i=(n+k-i)p/((i+1)(1-p))\) decrease
+from above 1 at \(i=k-1\) to below 1 at \(i=k\).
+Thus \(w_k\) is maximal and lies in \([1/(n+k+1),1]\).
+Rearranging and writing \(x=k/n\), we get
+\[
+ \frac{\e^{n\phi(x)}}{2n+1}\le b_{n,k}\le \e^{n\phi(x)},\qquad
+ \phi(x)=(1+x)\log(1+x)-x\log x+x\log r.
+\]
+With \(0\log0=0\) the bounds hold at \(k=0\) as well. Continuity
+on \([0,1]\) implies that the maximum of \(\phi\) on
+\(\{0,1/n,\ldots,1\}\) tends to its maximum on the interval.
+Taking \(n\)-th roots therefore gives
+\[
+ \lim_{n\to\infty}R_n(q)^{1/n}=\exp\big(3\max_{[0,1]}\phi\big).
+\]
+On \((0,1]\) we have \(\phi'(x)=\log(r(1+x)/x)\) and
+\(\phi''(x)=-1/(x(1+x))<0\). For \(r<1/2\) the maximum
+occurs at \(r/(1-r)\), where \(\phi=-\log(1-r)\).
+For \(r\ge1/2\) it occurs at \(x=1\), where \(\phi=\log(4r)\).
+These give the two stated values of \(\Lambda\).
+
+Finally the logarithms of the ratios are increasing and their
+arithmetic means are \(n^{-1}\log R_n(q)\), since \(R_0=1\).
+An increasing sequence has the same limit as its arithmetic means,
+also if it diverges to \(+\infty\). Here the limit is finite.
+Strict increase excludes equality at any finite index.
+\end{proof}
+
+
+\section{Formalization and reproducibility}\label{sec:lean}
+The Lean~4 development uses Mathlib~\cite{lean,mathlib}.
+Table~\ref{tab:formal} locates the main proof steps.
+Its main theorem concerns polynomials over \(\Z\).
+Intermediate calculations use \(\Q\), in particular for half-integer
+indices. A coefficientwise cast identity transports the result back to
+\(\Z[q]\). The file \texttt{Statement.lean} specifies the conclusion
+independently of the proof, indexing the middle row by \(a+1\) and
+writing the summand as a monomial with coefficient
+\(\binom{r+k}{r}^3\) over the closed interval \(0\le k\le r\).
+The file \texttt{Bridge.lean} proves the equivalence of these row
+definitions and derives all three assertions in \texttt{Paper.main}.
+
+The direct development checks the three expansions symbolically by
+ring normalization and proves their signs from their coefficients.
+The single-file version, \texttt{SunCubic.lean}, uses the alternative
+decomposition in Appendix~\ref{app:square}. Both developments prove
+the binomial relations, convolution limits and boundary identities.
+No external coefficient table is read when checking the Lean proofs.
+The final integer theorems depend only on
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The formalization covers Theorem~\ref{thm:main} and
+Proposition~\ref{prop:cut}. The construction
+in Section~\ref{sec:design}, the integer decoder and the analysis in
+Corollary~\ref{cor:limit} have separate arguments in this paper.
+
+\begin{table}[!ht]
+\centering\small
+\caption{The proof of Theorem~\ref{thm:main} in Lean.}
+\label{tab:formal}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Mathematical step & Lean names \\
+\midrule
+Convolution limits in~\eqref{eq:coeff} & \texttt{convolution}, \texttt{high\_coeff} \\
+Difference in~\eqref{eq:mainid} & \texttt{transfer}, \texttt{next\_flux}, \texttt{pair\_eq}\\
+Interior sign in Lemma~\ref{lem:inside} & \texttt{center\_pos}, \texttt{inside\_pos}\\
+Interval reflection in~\eqref{eq:block} & \texttt{summed}, \texttt{flux\_begin}\\
+Truncation in Lemma~\ref{lem:edge} & \texttt{boundary\_eq}, \texttt{truncated\_pos}\\
+Top coefficient and zeros & \texttt{top\_pos}, \texttt{sun\_cubic\_zero}\\
+Integral statement & \texttt{diff\_int}, \texttt{Paper.main}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\appendix
+\section{A single sign test for all noncentral pairs}\label{app:square}
+The two cases \(d=1/2\) and \(d\ge1\) in Lemma~\ref{lem:inside}
+can be combined. For \(d=z\ge1/2\), let
+\(X=(h-d)/d\), \(Y=(n-h-d)/d\). These are nonnegative for
+\(0\le\ell<k\le n\). Collect homogeneous parts of \(Q\) as
+\begin{equation}\label{eq:alt}
+ Q(z(X+1),z(X+Y+2),z)=z^{11}\sum_{i=0}^4 H_i(X,Y)z^i.
+\end{equation}
+The symbols \(H_i,U,V\) are local to this appendix. Each \(H_i\)
+is obtained from the part of \(Q\) of total degree \(11+i\) by
+setting \((h,n,d)=(X+1,X+Y+2,1)\). In forming this substitution,
+the exponent of \(d\) is determined by those of \(h,n\) and the
+total degree. No terms are lost. In the coefficient array
+of \(H_3\) there are 20 negative entries. Negate just these entries
+to form their positive magnitudes. Put the four terms with \(X\)-degree
+0 and \(Y\)-degree 7 through 10 into \(V\), and the other sixteen into
+\(U\). Define
+\begin{align*}
+ L_0&=2H_0+H_1,\qquad M_0=H_1,\qquad B_0=H_3+U+V,\\
+ A_0&=58H_2-29U-24V,\qquad C_0=48H_4-24U-29V.
+\end{align*}
+The seven polynomials have the following coefficient data, obtained
+by multiplying as in Section~\ref{sec:calculation}. The constant term
+of \(L_0\) is \(523\,046\).
+\begin{center}\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+ &\(L_0\)&\(M_0\)&\(A_0\)&\(B_0\)&\(C_0\)&\(U\)&\(V\)\\
+\midrule
+Nonzero terms&88&88&101&91&101&16&4\\
+Minimum nonzero coefficient&198&198&5046&18&192&222&5520\\
+\bottomrule
+\end{tabular}
+\end{center}
+The definitions give the following identity. The linear term outside
+the factor \(z^2\) combines with the constant term to give
+\(1392(H_0+zH_1)\). Inside that factor, the coefficients of \(U,V\)
+cancel on collecting the powers \(1,z,z^2\). Hence
+\begin{equation}\label{eq:compact}
+\begin{aligned}
+1392\sum_{i=0}^4H_i z^i
+ &=696 L_0+696(2z-1)M_0\\
+ &\quad+z^2\big(24A_0+1392z B_0+29z^2 C_0\big)\\
+ &\quad+z^2\big(696U(z-1)^2+V(29z-24)^2\big).
+\end{aligned}
+\end{equation}
+To see the choice of squares, a negative middle term in
+\(a-bz+cz^2\), with \(a,b,c>0\), can be absorbed into
+\(b(rz-1)^2/(2r)\) while leaving nonnegative coefficients exactly
+when \(b/(2a)\le r\le2c/b\). The choices \(1\) and \(29/24\)
+work for the groups \(U,V\), respectively, as the signs of \(A_0,C_0\)
+certify. The right side of~\eqref{eq:compact} is positive because its
+first term is positive and all others are nonnegative. Thus \(Q>0\)
+throughout the larger continuous region
+\(d\ge1/2,\ h\ge d,\ n\ge h+d\).
+The supplementary script \texttt{compact.py} constructs the seven
+tables and verifies both~\eqref{eq:alt} and~\eqref{eq:compact}.
+
+\clearpage
+\section{Integer code for the sign certificates}\label{app:code}
+Run the following program with Python~3 and assertions enabled.
+It uses no libraries or input files. Each output row gives the degree,
+number of nonzero terms, least nonzero coefficient and constant term,
+in the order of Table~\ref{tab:signs}. The executable file is \texttt{digits.py}.
+\begin{Verbatim}[fontsize=\footnotesize,baselinestretch=0.99]
+if not __debug__:
+    raise RuntimeError("Run without -O so that assertions are enabled")
+
+def pack(H, N, D):
+    A = N+H
+    u, v = (N+2)*A, N*(A+2)
+    T, P = u*u+u*v+v*v, 24*H**4*N**2*A**2
+    J = -3*H**3+7*H*H*N+3*H*N*N-5*N**3
+    def F(y):
+        return T*y*(24*H*H*N*N*A*A+4*H*A**4+N*J*(y*y-4))
+    def f(t):
+        return (t*(t+2))**3
+    if D:
+        g = N**3*(f(A+D)+f(A-D))-2*(N+2)**3*(A*A-D*D)**3
+        E = (P*g+((A+D)*(H-D))**3*F(2*D+2)
+             -((A-D)*(H+D))**3*F(2*D-2))
+        S = 4*H*H*A**7*T*(2*H-3*D*D)**2
+        return divmod(E-S, 4*D**2)
+    G = ((2*H-2)**3*(P*(N**3*f(2*N)-2*(N+2)**3*(4*N*H)**3)
+         -(2*N*H)**3*F(2*(N-H)-2))+P*N**6*(4*(2*N+2)*(2*H-N))**3)
+    return divmod(G, 8*H**3*N**2)
+
+def unpack(pair):
+    v, r = pair
+    assert r == 0
+    table = {}
+    for i in range(4096):
+        v, b = divmod(v, B)
+        if b >= B//2:
+            v, b = v+1, b-B
+        if b:
+            assert b > 0
+            table[i] = b
+    assert v == 0
+    return table
+
+B = 2**96
+X, Y, Z = B, B**16, B**256
+p = unpack(pack(2*X+1, 2*X+2*Y+2, 1))
+q = unpack(pack(2*X+2*Z+2, 2*X+2*Y+4*Z+4, 2*Z+2))
+r = unpack(pack(2*X+2*Y+1, 2*X+4*Y+2, 0))
+assert p[0] > 0 and q[0] > 0
+assert (r[3], r[48]) == (268959744, 77856768)
+def degree(i):
+    return i % 16 + i//16 % 16 + i//256
+if __name__ == "__main__":
+    for row in (p, q, r):
+        print(max(map(degree, row)), len(row), min(row.values()), row.get(0, 0))
+\end{Verbatim}
+
+\clearpage
+\section{A uniform obstruction above the cubic}\label{app:high}
+Zhou~\cite{zhou} gave a counterexample at exponent five. Patel's
+online note~\cite{patel} contains the fourth-power factorization used
+below and an asymptotic argument for each fixed higher exponent.
+We give a common cutoff by induction on the exponent.
+
+\begin{proposition}\label{prop:cut}
+For integers \(m\ge4,\ n\ge23\),
+\[
+ \coeff{2}\left(R^{(m)}_{n-1}R^{(m)}_{n+1}-(R^{(m)}_n)^2\right)<0.
+\]
+Thus 3 is the greatest integer \(m\ge2\) for which the rising-binomial
+sequence is \(q\)-log-convex.
+\end{proposition}
+\begin{proof}
+Put \(x=n+1\ge24\) and use the local notation
+\[
+ a=x(x-1),\quad b=(x+1)(x+2),\quad c=x(x+1),\quad
+ d=2(x^2-1),\quad s=2x^2 .
+\]
+The first three coefficients of \(R^{(m)}_r\) for \(r\ge2\) are
+\(1,(r+1)^m,((r+1)(r+2)/2)^m\).
+Hence the coefficient in question, multiplied by \(2^m\), equals
+\(U_m=a^m+b^m-2c^m+d^m-s^m\). Define
+\[
+ T_m=(s-b)b^m-(s-c)c^m,\qquad
+ F_m=(s-a)a^m+(s-b)b^m-2(s-c)c^m .
+\]
+We have \(0<a<c<b<s,\ 0<d<s,\ a+b-2c=2\).
+Expanding and collecting terms gives
+\begin{align*}
+ T_{m+1}&=cT_m+(b-c)(s-b)b^m,\\
+ F_{m+1}&=aF_m+2(c-a)T_m+2(s-b)b^m,\\
+ U_{m+1}&=sU_m-F_m-(s-d)d^m .
+\end{align*}
+Thus \(T_m,F_m\ge0\) and \(U_m<0\) propagate simultaneously.
+For the initial signs, multiplication gives
+\begin{align*}
+ T_4&=2(x+1)^5 P_T(x),&
+ F_4&=2(x+1)P_F(x),&
+ -U_4&=8(x+1)P_U(x),
+\end{align*}
+where
+\begin{align*}
+ P_T(x)&=3x^4-4x^3-24x^2-40x-16,\\
+ P_F(x)&=11x^7-23x^6-147x^5-333x^4\\
+       &\hspace{2em}{}-404x^3-280x^2-104x-16,\\
+ P_U(x)&=x^5-22x^4-30x^3-15x^2-8x-4 .
+\end{align*}
+Their values at 24 are \(925\,232,\ 44\,769\,081\,392,\ 239\,996\),
+respectively. Dividing each polynomial by its leading power of \(x\)
+gives an increasing function on \(x>0\), since every lower coefficient
+is negative. This proves the three signs and the induction.
+The maximality assertion follows from Theorem~\ref{thm:main}.
+\end{proof}
+
+At \(m=4,n=23\) the coefficient is \(-2\,999\,950\). At \(m=4,n=22\)
+it is \(1\,119\,504\), so 23 is the least uniform cutoff for this
+coefficient. The proposition leaves the exponent two undecided.
+The Lean statements are \texttt{Sharpness.above\_cubic} and
+\texttt{Paper.greatest}.
+
+\clearpage
+\section*{Materials and disclosure}
+\textit{Reproducibility.}
+The confidential supplement includes two developments for Lean~4.36.0
+with Mathlib~4.36.0. To reproduce the integer checks, run
+\texttt{python digits.py} and \texttt{python verify.py} in the
+\texttt{proof} directory. The former uses signed positional notation,
+the latter sparse polynomials. The two methods produce identical
+coefficients at all \(112+768+125=1005\) nonzero entries.
+The file \texttt{Statement.lean} gives the target for the independent
+statement check. The archived proof objects permit a further kernel
+check without compiling the source. The supplement contains instructions,
+dependency revisions and logs for each mode of verification.
+
+\textit{Use of AI.}
+OpenAI Codex was used in the search for the polynomial correction,
+the derivation and checking of identities, the Lean formalization,
+and the drafting and revision of the manuscript.
+
+\begin{thebibliography}{10}\small
+\bibitem{chen}
+W.~Y.~C. Chen, R.~L. Tang, L.~X.~W. Wang and A.~L.~B. Yang,
+The \(q\)-log-convexity of the Narayana polynomials of type B,
+\emph{Adv. Appl. Math.} \textbf{44} (2010), 85--110.
+\doi{10.1016/j.aam.2009.03.004}.
+
+\bibitem{lean}
+L. de Moura and S. Ullrich,
+The Lean 4 theorem prover and programming language (system description),
+in \emph{Automated Deduction -- CADE 28}, Lecture Notes in Computer Science
+\textbf{12699}, Springer, 2021, 625--635.
+\doi{10.1007/978-3-030-79876-5_37}.
+
+\bibitem{dou}
+D.~Q.~J. Dou and A.~X.~Y. Ren,
+On the \(q\)-log-convexity conjecture of Sun,
+\emph{Util. Math.} \textbf{96} (2015), 49--64.
+\arxiv{1308.2736}.
+
+\bibitem{mathlib}
+The mathlib Community,
+The Lean mathematical library,
+in \emph{Proceedings of the 9th ACM SIGPLAN International Conference
+on Certified Programs and Proofs}, ACM, 2020, 367--381.
+\doi{10.1145/3372885.3373824}.
+
+\bibitem{patel}
+S. Patel, The repaired fourth-power binomial conjecture fails for every
+sufficiently large index, \emph{MathDB}, 2026.
+\href{https://mathdb.com/p/lbc3ab2b3f1d/sun-s-q-log-convexity-conjecture-for-binomial-sums-and-the-p}{Solution on problem lbc3ab2b3f1d}, equations (6)--(16).
+
+\bibitem{mo}
+Z.-W. Sun, On the polynomials \(\sum_{k=0}^n\binom{n+k}{k}^{m}q^k\),
+\emph{MathOverflow}, 21 September 2024.
+\href{https://mathoverflow.net/q/479301}{Question 479301}.
+
+\bibitem{sun}
+Z.-W. Sun, A family of polynomials and related congruences and series,
+\emph{Front. Comb. Number Theory} \textbf{2} (2026), 1--22.
+\doi{10.3934/fcnt.2026009}. See also \arxiv{2505.02767v4}.
+
+\bibitem{wz}
+H.~S. Wilf and D. Zeilberger, Rational functions certify combinatorial
+identities, \emph{J. Amer. Math. Soc.} \textbf{3} (1990), 147--158.
+\doi{10.1090/S0894-0347-1990-1007910-7}.
+
+\bibitem{zhou}
+Q. Zhou, Answer to Sun's question on rising-binomial polynomials,
+\emph{MathOverflow}, 24 July 2026.
+\href{https://mathoverflow.net/a/513542}{Answer 513542}.
+\end{thebibliography}
+\end{document}

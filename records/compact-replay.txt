@@ -1,0 +1,81 @@
+Serial Lean audit. Empty source directory at start.
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+exit 0 | lean --version
+SHA256 7b5bde242ce2b06988a5a40f16766f5aa24e17383d0fde4e850615bfc7dad55a SunCore.lean
+SHA256 7b4de923877a940f4195ef5f30ad9287f798256aac48f909511b033f12bab8cd SunBinom.lean
+SHA256 c2d61fe0c55140b6d63ecafb98558560488f437a486f5754af9768c6c0da9316 SunEndpoint.lean
+SHA256 c309c414ef50b39ac76ac73378cd5d23002821dc74ec6da909b80df34d475552 SunSum.lean
+SHA256 7594afd9b8bc456d8f1fb108a09a46f3a3a2f4410ba78b0fa1245f7a62dc286f SunEdge.lean
+SHA256 703d884897997308b1188a4598fedbdf68d3d3e45186ecec3874ae525678dd1d CompactCore.lean
+SHA256 a3a07aa986bf21a5a5a55b8fa24c00f4c41f2e34ab4581be68a2ed7a8abe8607 CompactHom.lean
+SHA256 85f8aa371aa65d33a555df9121b51ca9883f943d5733ab4e11d8f26be8ade49e CompactL.lean
+SHA256 c1ce98daaee0ec3ba099e2c793c8455e7222a4d4f275bb0098fc72dcefa23e32 CompactM.lean
+SHA256 911ba7d7c2d9d6ab0cb05297181469f03ff643182b017895288e7edd9a7096a0 CompactA.lean
+SHA256 7b6e7486e93020b08d25fe7c68884854726325b8563f4006f9d2096aa36a5140 CompactB.lean
+SHA256 c8fceeaa9e3e26c2895fa80a8746dac562b121942c33b07873f0ca8ae6293883 CompactC.lean
+SHA256 82c2fbc9d948d67ebf999275444df88ae6a80f9ad8795729af54b0b8a2eaa926 CompactAlt.lean
+SHA256 b3d263aa6e8199cfc19ea993e1d570643641e7ffc31c20a9c5da52c75e0f030d SunPositive.lean
+SHA256 32db94f16dda92910aaef25330cfbd6ce01f7f77b7b86833040c053d99c5aeb1 Sun.lean
+SHA256 2705f69955f2b5fa17e5ceadddffe2d2061befeca679f5351c7f2fc0b8d0e2bb SunInteger.lean
+exit 0 | lean -j 2 -s 65536 -M 3100 -o SunCore.olean SunCore.lean
+replaying SunCore
+exit 0 | leanchecker --verbose SunCore
+exit 0 | lean -j 2 -s 65536 -M 3100 -o SunBinom.olean SunBinom.lean
+replaying SunBinom
+exit 0 | leanchecker --verbose SunBinom
+exit 0 | lean -j 2 -s 65536 -M 3100 -o SunEndpoint.olean SunEndpoint.lean
+replaying SunEndpoint
+exit 0 | leanchecker --verbose SunEndpoint
+exit 0 | lean -j 2 -s 65536 -M 3100 -o SunSum.olean SunSum.lean
+replaying SunSum
+exit 0 | leanchecker --verbose SunSum
+exit 0 | lean -j 2 -s 65536 -M 3100 -o SunEdge.olean SunEdge.lean
+replaying SunEdge
+exit 0 | leanchecker --verbose SunEdge
+exit 0 | lean -j 2 -s 65536 -M 3100 -o CompactCore.olean CompactCore.lean
+replaying CompactCore
+exit 0 | leanchecker --verbose CompactCore
+exit 0 | lean -j 2 -s 65536 -M 3100 -o CompactHom.olean CompactHom.lean
+replaying CompactHom
+exit 0 | leanchecker --verbose CompactHom
+exit 0 | lean -j 2 -s 65536 -M 3100 -o CompactL.olean CompactL.lean
+replaying CompactL
+exit 0 | leanchecker --verbose CompactL
+exit 0 | lean -j 2 -s 65536 -M 3100 -o CompactM.olean CompactM.lean
+replaying CompactM
+exit 0 | leanchecker --verbose CompactM
+exit 0 | lean -j 2 -s 65536 -M 3100 -o CompactA.olean CompactA.lean
+replaying CompactA
+exit 0 | leanchecker --verbose CompactA
+exit 0 | lean -j 2 -s 65536 -M 3100 -o CompactB.olean CompactB.lean
+replaying CompactB
+exit 0 | leanchecker --verbose CompactB
+exit 0 | lean -j 2 -s 65536 -M 3100 -o CompactC.olean CompactC.lean
+replaying CompactC
+exit 0 | leanchecker --verbose CompactC
+exit 0 | lean -j 2 -s 65536 -M 3100 -o CompactAlt.olean CompactAlt.lean
+replaying CompactAlt
+exit 0 | leanchecker --verbose CompactAlt
+exit 0 | lean -j 2 -s 65536 -M 3100 -o SunPositive.olean SunPositive.lean
+replaying SunPositive
+exit 0 | leanchecker --verbose SunPositive
+'SunCubic.cubic_q_log_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunCubic.cubic_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0 | lean -j 2 -s 65536 -M 3100 -o Sun.olean Sun.lean
+replaying Sun
+exit 0 | leanchecker --verbose Sun
+def SunCubic.RZ : ℕ → Polynomial ℤ :=
+fun n => ∑ k ∈ Finset.range (n + 1), Polynomial.C (↑((n + k).choose k) ^ 3) * Polynomial.X ^ k
+SunCubic.sun_cubic (n j : ℕ) (hn : 0 < n) : 0 ≤ (SunCubic.RZ (n - 1) * SunCubic.RZ (n + 1) - SunCubic.RZ n ^ 2).coeff j
+SunCubic.sun_cubic_strict (n j : ℕ) (hn : 0 < n) :
+  0 < (SunCubic.RZ (n - 1) * SunCubic.RZ (n + 1) - SunCubic.RZ n ^ 2).coeff j ↔ 0 < j ∧ j ≤ 2 * n
+SunCubic.sun_cubic_zero (n j : ℕ) (hn : 0 < n) :
+  (SunCubic.RZ (n - 1) * SunCubic.RZ (n + 1) - SunCubic.RZ n ^ 2).coeff j = 0 ↔ j = 0 ∨ 2 * n < j
+'SunCubic.sun_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunCubic.sun_cubic_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunCubic.sun_cubic_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0 | lean -j 2 -s 65536 -M 3100 -o SunInteger.olean SunInteger.lean
+replaying SunInteger
+exit 0 | leanchecker --verbose SunInteger
+PASS: 16 Lean modules built from sources. All 3 final integer theorems checked.
+PASS: all 16 modules replayed by leanchecker.

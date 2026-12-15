@@ -1,0 +1,53 @@
+$ lean --version
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+SHA256 a62fa3af7e54592f24df500fd4d35c38937a8643f7b14882884884eb4231f9a0 Statement.lean
+$ lean -j 2 -s 65536 -M 4800 -o Statement.olean Statement.lean
+$ leanchecker --verbose Statement
+replaying Statement
+SHA256 87fac9f80560e9c1924d9773c4e56c9bc83296eeb3602222dd9be80abc533962 SunCubic.lean
+$ lean -j 2 -s 65536 -M 4800 -o SunCubic.olean SunCubic.lean
+'SunCubic.cubic_q_log_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunCubic.cubic_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+def SunCubic.RZ : ℕ → Polynomial ℤ :=
+fun n => ∑ k ∈ Finset.range (n + 1), Polynomial.C (↑((n + k).choose k) ^ 3) * Polynomial.X ^ k
+SunCubic.sun_cubic (n j : ℕ) (hn : 0 < n) : 0 ≤ (SunCubic.RZ (n - 1) * SunCubic.RZ (n + 1) - SunCubic.RZ n ^ 2).coeff j
+SunCubic.sun_cubic_strict (n j : ℕ) (hn : 0 < n) :
+  0 < (SunCubic.RZ (n - 1) * SunCubic.RZ (n + 1) - SunCubic.RZ n ^ 2).coeff j ↔ 0 < j ∧ j ≤ 2 * n
+SunCubic.sun_cubic_zero (n j : ℕ) (hn : 0 < n) :
+  (SunCubic.RZ (n - 1) * SunCubic.RZ (n + 1) - SunCubic.RZ n ^ 2).coeff j = 0 ↔ j = 0 ∨ 2 * n < j
+'SunCubic.sun_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunCubic.sun_cubic_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunCubic.sun_cubic_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sun_cubic_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose SunCubic
+replaying SunCubic
+SHA256 28383e742bc288c9de6b3b60cc3d9a87db9f6e38db6cee9d15949eefe9b92bb8 Bridge.lean
+$ lean -j 2 -s 65536 -M 4800 -o Bridge.olean Bridge.lean
+def Paper.R : ℕ → Polynomial ℤ :=
+fun r => ∑ k ∈ Finset.Icc 0 r, (Polynomial.monomial k) (↑((r + k).choose r) ^ 3)
+def Paper.Statement : Prop :=
+∀ (a j : ℕ),
+  have coefficient := (Paper.R a * Paper.R (a + 2) - Paper.R (a + 1) ^ 2).coeff j;
+  0 ≤ coefficient ∧ (0 < coefficient ↔ 1 ≤ j ∧ j ≤ 2 * (a + 1)) ∧ (coefficient = 0 ↔ j = 0 ∨ 2 * (a + 1) < j)
+Paper.main : Paper.Statement
+'Paper.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose Bridge
+replaying Bridge
+SHA256 f8fd6c163d05e3a4152270f4f20ad06cef8006dbc1088e74288acfe499eed549 Sharpness.lean
+$ lean -j 2 -s 65536 -M 4800 -o Sharpness.olean Sharpness.lean
+Sharpness.above_cubic (m n : ℕ) (hm : 4 ≤ m) (hn : 23 ≤ n) :
+  (Sharpness.R m (n - 1) * Sharpness.R m (n + 1) - Sharpness.R m n ^ 2).coeff 2 < 0
+'Sharpness.above_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose Sharpness
+replaying Sharpness
+SHA256 f71b5891511c4110185f8ea913d063c77bf01fbb23aedad4abcc181e863a1230 Results.lean
+$ lean -j 2 -s 65536 -M 4800 -o Results.olean Results.lean
+def Paper.Good : ℕ → Prop :=
+fun m => ∀ (n j : ℕ), 0 < n → 0 ≤ (Sharpness.R m (n - 1) * Sharpness.R m (n + 1) - Sharpness.R m n ^ 2).coeff j
+Paper.greatest : IsGreatest {m | 2 ≤ m ∧ Paper.Good m} 3
+'Paper.greatest' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ leanchecker --verbose Results
+replaying Results
+PASS: all five modules rebuilt and replayed. Seven targets checked.
+$ leanexport Results -- SunCubic.sun_cubic SunCubic.sun_cubic_strict SunCubic.sun_cubic_zero sun_cubic_explicit Paper.main Sharpness.above_cubic Paper.greatest
+Exported terms.ndjson 241702455 bytes.

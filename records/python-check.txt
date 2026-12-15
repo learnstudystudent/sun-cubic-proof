@@ -1,0 +1,63 @@
+Python 3.12.7
+PASS: English and Chinese code listings agree with the executable source files.
+PASS: exact divisions, degree bounds and the signed-digit coefficient bounds.
+near degree, count, minimum, constant, sum = (14, 112, 288768, 9820764, 14379592963212)
+far degree, count, minimum, constant, sum = (15, 768, 393216, 90593427456, 406305643900207104)
+edge degree, count, minimum, constant, sum = (15, 125, 77856768, 0, 1842872669962240)
+PASS: sparse multiplication, signed digits and CSV agree at all 1005 terms.
+Table   count    min       constant        sum
+L 88 198 523046 2517962752
+M 88 198 424968 2215640832
+A 101 5046 53136758 488186521012
+B 91 18 597258 6776512473
+C 101 192 37309248 556811074143
+U 16 222 0 27554916
+V 4 5520 0 1334133
+PASS: seven bivariate polynomials and the sum-of-squares identity.
+Degree counts [(11, 75), (12, 88), (13, 102), (14, 111), (15, 101)]
+9 linear blocks, minimum c-2b 23328
+20 quadratic blocks, minimum 4ac-b^2 6192
+399 remaining monomials all positive, including 49039 Z^11.
+PASS: Q(X+Z, X+Y+2Z, Z)>0 for all X,Y>=0 and Z>=1/2.
+PASS: both supplementary decompositions and the three grouping tables.
+PASS: all three degree <= 10 polynomial identities by exact interpolation.
+PASS: numerical examples and recurrence tests, 23 <= n <= 60, 4 <= m <= 20.
+PASS: 147 rational examples for Corollary 5. These are finite regression tests.
+$ python -B example.py 30
+n 6 j 7
+P 23402547/2 N 187255573430688
+pair 2 5 before 1018014165504 change -312488763939443/361 after 55014349807501/361
+pair 3 4 before -1210301568000 change 463100973244000/361 after 26182107196000/361
+edge 1 6 before 590700781440 change -150612209304557/361 after 62630772795283/361
+total 398413378944
+Direct identities checked through n = 30
+PASS: all 31 Lean source digests match recorded replays. This does not invoke Lean.
+$ python -B verify.py --csv
+near count 112 min 288768 const 9820764 X^3 6922239600 Y^3 704272392 max_degree 14 sum 14379592963212
+far count 768 min 393216 const 90593427456 X^3 9273659424768 Y^3 840398143488 max_degree 15 sum 406305643900207104
+edge count 125 min 77856768 const 0 X^3 268959744 Y^3 77856768 max_degree 15 sum 1842872669962240
+PASS: two polynomial identities and three positive-coefficient certificates.
+$ python -B grouped.py --csv
+Degree counts [(11, 75), (12, 88), (13, 102), (14, 111), (15, 101)]
+9 linear blocks, minimum c-2b 23328
+20 quadratic blocks, minimum 4ac-b^2 6192
+399 remaining monomials all positive, including 49039 Z^11.
+PASS: Q(X+Z, X+Y+2Z, Z)>0 for all X,Y>=0 and Z>=1/2.
+$ python -B generate.py
+$ python -B generate_compact.py
+$ python -B single_file.py
+SunCubic.lean 50106 87fac9f80560e9c1924d9773c4e56c9bc83296eeb3602222dd9be80abc533962
+PASS: 6 CSVs and 27 Lean sources matched after newline normalization.
+Includes hand-written modules copied as inputs and shared by the two developments.
+$ python -B short_check.py
+112 288768 9820764
+768 393216 90593427456
+125 77856768 0
+$ python -B sympy_check.py --csv
+near 112 288768 9820764 14379592963212
+far 768 393216 90593427456 406305643900207104
+edge 125 77856768 0 1842872669962240
+All polynomial coefficients and strictness witnesses verified with SymPy 1.14.0
+$ python -B motivation.py
+PASS: Appendix A leading coefficients and the weighted-square identity.
+PASS: all requested Python checks.

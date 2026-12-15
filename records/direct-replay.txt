@@ -1,0 +1,57 @@
+Serial Lean audit. Empty source directory at start.
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+exit 0 | lean --version
+SHA256 7b5bde242ce2b06988a5a40f16766f5aa24e17383d0fde4e850615bfc7dad55a SunCore.lean
+SHA256 7b4de923877a940f4195ef5f30ad9287f798256aac48f909511b033f12bab8cd SunBinom.lean
+SHA256 c2d61fe0c55140b6d63ecafb98558560488f437a486f5754af9768c6c0da9316 SunEndpoint.lean
+SHA256 c309c414ef50b39ac76ac73378cd5d23002821dc74ec6da909b80df34d475552 SunSum.lean
+SHA256 4a3fbd733b23c5221afa6dfebcc8c5650385c1be79c845101e03cc048a4b7f54 SunNear.lean
+SHA256 7594afd9b8bc456d8f1fb108a09a46f3a3a2f4410ba78b0fa1245f7a62dc286f SunEdge.lean
+SHA256 8175f34e1f1740646fa4e580c7ac810c7eef6257cfe9cb7a758d368c782975f4 SunFar.lean
+SHA256 c5a01810d9a92a1323cdc9cca8324c3c290eaf2f8e70d59eb443aaabd056692c SunPositive.lean
+SHA256 32db94f16dda92910aaef25330cfbd6ce01f7f77b7b86833040c053d99c5aeb1 Sun.lean
+SHA256 2705f69955f2b5fa17e5ceadddffe2d2061befeca679f5351c7f2fc0b8d0e2bb SunInteger.lean
+exit 0 | lean -j 2 -s 65536 -o SunCore.olean SunCore.lean
+replaying SunCore
+exit 0 | leanchecker --verbose SunCore
+exit 0 | lean -j 2 -s 65536 -o SunBinom.olean SunBinom.lean
+replaying SunBinom
+exit 0 | leanchecker --verbose SunBinom
+exit 0 | lean -j 2 -s 65536 -o SunEndpoint.olean SunEndpoint.lean
+replaying SunEndpoint
+exit 0 | leanchecker --verbose SunEndpoint
+exit 0 | lean -j 2 -s 65536 -o SunSum.olean SunSum.lean
+replaying SunSum
+exit 0 | leanchecker --verbose SunSum
+exit 0 | lean -j 2 -s 65536 -o SunNear.olean SunNear.lean
+replaying SunNear
+exit 0 | leanchecker --verbose SunNear
+exit 0 | lean -j 2 -s 65536 -o SunEdge.olean SunEdge.lean
+replaying SunEdge
+exit 0 | leanchecker --verbose SunEdge
+exit 0 | lean -j 2 -s 65536 -o SunFar.olean SunFar.lean
+replaying SunFar
+exit 0 | leanchecker --verbose SunFar
+exit 0 | lean -j 2 -s 65536 -o SunPositive.olean SunPositive.lean
+replaying SunPositive
+exit 0 | leanchecker --verbose SunPositive
+'SunCubic.cubic_q_log_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunCubic.cubic_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0 | lean -j 2 -s 65536 -o Sun.olean Sun.lean
+replaying Sun
+exit 0 | leanchecker --verbose Sun
+def SunCubic.RZ : ℕ → Polynomial ℤ :=
+fun n => ∑ k ∈ Finset.range (n + 1), Polynomial.C (↑((n + k).choose k) ^ 3) * Polynomial.X ^ k
+SunCubic.sun_cubic (n j : ℕ) (hn : 0 < n) : 0 ≤ (SunCubic.RZ (n - 1) * SunCubic.RZ (n + 1) - SunCubic.RZ n ^ 2).coeff j
+SunCubic.sun_cubic_strict (n j : ℕ) (hn : 0 < n) :
+  0 < (SunCubic.RZ (n - 1) * SunCubic.RZ (n + 1) - SunCubic.RZ n ^ 2).coeff j ↔ 0 < j ∧ j ≤ 2 * n
+SunCubic.sun_cubic_zero (n j : ℕ) (hn : 0 < n) :
+  (SunCubic.RZ (n - 1) * SunCubic.RZ (n + 1) - SunCubic.RZ n ^ 2).coeff j = 0 ↔ j = 0 ∨ 2 * n < j
+'SunCubic.sun_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunCubic.sun_cubic_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunCubic.sun_cubic_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0 | lean -j 2 -s 65536 -o SunInteger.olean SunInteger.lean
+replaying SunInteger
+exit 0 | leanchecker --verbose SunInteger
+PASS: 10 Lean modules built from sources. All 3 final integer theorems checked.
+PASS: all 10 modules replayed by leanchecker.
