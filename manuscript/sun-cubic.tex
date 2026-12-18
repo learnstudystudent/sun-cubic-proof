@@ -51,8 +51,8 @@ cubic rising-binomial polynomials\par}
 Let \(R_n(q)=\sum_{k=0}^n\binom{n+k}{k}^3q^k\).
 For \(n\ge1\) we prove that the coefficient of \(q^j\) in
 \(R_{n-1}R_{n+1}-R_n^2\) is strictly positive for \(1\le j\le 2n\)
-and zero otherwise. This settles the cubic case of the rising-binomial
-assertion in Sun's Conjecture~1.1(i). The symmetrized product difference
+and zero otherwise. This gives an alternative certificate for the known cubic
+case of Sun's rising-binomial assertion. The symmetrized product difference
 can be negative near the middle of a convolution. We add a discrete
 difference determined by a cubic polynomial. The remaining summand is
 positive, and the terms left at the two truncated endpoints have a
@@ -98,6 +98,11 @@ at every \(m\ge4\). Sun's other array \(\binom nk^3\) is a separate problem.
 
 \newpage
 \subsection{The role of truncation}
+For the strict cubic case and the uniform obstruction see
+\href{https://doi.org/10.5281/zenodo.24438493}{janahesse580-star (2026)}.
+See also \href{https://doi.org/10.5281/zenodo.24807847}{He on squares and cubes}
+and \href{https://github.com/QNcm7Qef8A/sun-cubic-q-log-convexity}{a Lean proof of nonnegativity}.
+
 Chen, Tang, Wang and Yang~\cite{chen} proved \(q\)-log-convexity for
 the type B Narayana polynomials \(\sum_k\binom nk^2q^k\).
 Dou and Ren~\cite{dou} used self-reciprocity to study another of Sun's
@@ -115,11 +120,8 @@ remainder survives. On a shortened interval the difference contributes a
 boundary term, and its sign constrains the choice of certificate just as
 strongly as the sign in the interior.
 
-Sections~\ref{sec:conv}--\ref{sec:boundary} reduce the theorem to three
-finite sign checks. Section~\ref{sec:calculation} proves them by exact
-integer arithmetic. Section~\ref{sec:design} explains how to find the
-cubic and the square that enter the argument. The proof of
-Theorem~\ref{thm:main} is independent of this explanation.
+Sections~\ref{sec:conv}--\ref{sec:calculation} reduce the theorem to three sign checks and verify them exactly.
+Section~\ref{sec:design} explains how the correction was found.
 
 \section{A common weight for the two convolutions}\label{sec:conv}
 Fix \(n\ge1\). To separate the binomial identities from the limits of
@@ -843,7 +845,7 @@ The Lean statements are \texttt{Sharpness.above\_cubic} and
 \clearpage
 \section*{Materials and disclosure}
 \textit{Reproducibility.}
-The confidential supplement includes two developments for Lean~4.36.0
+The public supplement includes two developments for Lean~4.36.0
 with Mathlib~4.36.0. To reproduce the integer checks, run
 \texttt{python digits.py} and \texttt{python verify.py} in the
 \texttt{proof} directory. The former uses signed positional notation,

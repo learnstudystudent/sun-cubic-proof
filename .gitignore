@@ -28,6 +28,7 @@ proof/**/lake-manifest.json
 proof/**/audit_*/
 proof/**/check_*/
 private-build/
+paper-build/
 *.key
 *.pem
 *.pfx

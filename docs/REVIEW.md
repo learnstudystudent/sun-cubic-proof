@@ -1,4 +1,4 @@
-# Confidential reviewer guide
+# Review and replication guide
 
 **Strict coefficientwise log-convexity for cubic rising-binomial polynomials**
 
@@ -80,4 +80,4 @@ lake env python -B ../scripts/check_terms.py --file ../fresh.ndjson
 
 The verifier checks seven target names and three axiom declarations. It also checks the exact uncompressed SHA-256 for the packaged copy. A new export supplied via `--file` need not be byte-identical. Use `--audit-only` for a quick inventory without proof checking. The full command requires `leanchecker`, `leanchecker-paranoid`, `con-ron`, `con-leche`, `nanoda_bin` and `lean4lean`. These programs share the same export and some share code. Their handling of generated declarations can produce different declaration totals. See [all six results](../records/export-replay.txt). None of the third-party executables is bundled here.
 
-The English source compiles with Tectonic or a standard LaTeX installation. Bibliographic entries are embedded in the source. The companion in Chinese uses Typst and reads the adjacent `short_check.py`. The anonymous archive omits Git history. Please observe the [confidentiality notice](../NOTICE.md).
+The English source compiles with Tectonic or a standard LaTeX installation. Bibliographic entries are embedded in the source. The companion in Chinese uses Typst and reads the adjacent `short_check.py`. The anonymous archive omits Git history. See [licenses and attribution](../NOTICE.md).

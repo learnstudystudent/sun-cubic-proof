@@ -1,4 +1,4 @@
-"""Build or verify a confidential release from an explicit file list.
+"""Build or verify a public release from an explicit file list.
 
 Run 'python -B scripts/package.py --verify' in either distribution.
 Use '--build' in the full project to refresh the review ZIP and checksums.
@@ -16,7 +16,8 @@ SUMS = "SHA256SUMS.txt"
 LIGHT = "artifacts/proof-source.zip"
 PROOF = "artifacts/Sun_cubic_export.zip"
 FILES = {
-    "README.md", "NOTICE.md", ".gitattributes", ".gitignore",
+    "README.md", "NOTICE.md", "LICENSE", "COUNTEREXAMPLES.md", "scripts/counterexamples.py",
+    "exploration/sun_q_notes.md", "exploration/sun_q_cubic.py", ".gitattributes", ".gitignore",
     "docs/REPRODUCIBILITY.md", "docs/SOURCES.md", "docs/REVIEW.md", "docs/dependencies.json",
     "docs/third-party/Lean.txt", "docs/third-party/Mathlib.txt",
     "docs/third-party/Packages.txt", "docs/third-party/Cli.txt",
@@ -63,7 +64,7 @@ def write_zip(path, names, sums):
     with zipfile.ZipFile(path, "x") as z:
         for name in sorted(names|{SUMS}):
             content = sums if name == SUMS else data(name)
-            member = zipfile.ZipInfo(name, (2026,12,15,0,0,0))
+            member = zipfile.ZipInfo(name, (2026,12,18,0,0,0))
             member.create_system = 3
             member.external_attr = 0o100644 << 16
             mode = zipfile.ZIP_STORED if name.endswith((".pdf",".zip")) else zipfile.ZIP_DEFLATED

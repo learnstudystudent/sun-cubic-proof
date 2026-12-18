@@ -16,10 +16,16 @@
 | [2] | L. de Moura, S. Ullrich, [CADE 28 (2021), 625–635](https://doi.org/10.1007/978-3-030-79876-5_37) | Lean 4 系统说明 |
 | [4] | The mathlib Community, [CPP 2020, 367–381](https://doi.org/10.1145/3372885.3373824) | 数学形式化库背景。具体版本由本包的工具链与依赖记录确定 |
 
-检索范围包括期刊网站、arXiv、MathOverflow 和 MathDB 中与该多项式族、三次幂和逐系数对数凸性有关的公开材料。网络检索无法排除未索引稿件或独立工作。本文不以检索结果保证优先权。英文稿和中文讲解均披露了 OpenAI Codex 的参与。尚未对外投稿或公开发布。
+检索范围包括期刊网站、arXiv、MathOverflow 和 MathDB 中与该多项式族、三次幂和逐系数对数凸性有关的公开材料。网络检索无法排除未索引稿件或独立工作。本文不以检索结果保证优先权。英文稿和中文讲解均披露了 OpenAI Codex 的参与。本公开版供独立复核。
+
+## 与旧稿重合的在先工作
+
+- [janahesse580-star 的 2026 年 11 月存档](https://doi.org/10.5281/zenodo.24438493)及[项目](https://github.com/janahesse580-star/sun-binomial-q-log-convexity)包含上升二项式平方、三次幂和高次幂障碍。本文的三次幂严格正性与统一高次幂负性有在先工作。
+- [Zixuan He 的 12 月存档](https://doi.org/10.5281/zenodo.24807847)也研究截断上升二项式的平方和三次幂。[另一套 Lean 源码](https://github.com/QNcm7Qef8A/sun-cubic-q-log-convexity)陈述三次幂逐系数非负性。
+- 本仓库提供替代证书、直接整数校验、形式化及导出重放。[早期局部分析](../exploration/sun_q_notes.md)解释简单逐对正性论证的局限。后续[逐行分类与对照报告](https://github.com/learnstudystudent/math-physics-proofs/blob/main/formal/AUDIT.md)进一步区分了已知结果与复证。两个仓库复用了部分同一份 Lean 证明。
 
 ## 依赖与第三方声明
 
 - [Lean 4.36.0](https://github.com/leanprover/lean4/releases/tag/v4.36.0) 与 [Mathlib 4.36.0](https://github.com/leanprover-community/mathlib4/releases/tag/v4.36.0) 的上游许可原文分别见 [Lean](third-party/Lean.txt) 与 [Mathlib](third-party/Mathlib.txt)。[Lean 核验文档](https://lean-lang.org/doc/reference/latest/ValidatingProofs/) 解释了证明重放的目的。
 - [依赖版本记录](dependencies.json) 取自固定版本 Mathlib 的 `lake-manifest.json`。上游依赖的许可副本见 [Cli](third-party/Cli.txt) 及 [其他七个依赖](third-party/Packages.txt)。后者涵盖 aesop、batteries、importGraph、LeanSearchClient、plausible、proofwidgets 与 Qq，对应文件内容相同。
-- 随包归档的是本工作源码、系数表、记录和导出的证明声明。编译器、依赖库工作目录与第三方可执行程序均不随包分发。第三方许可副本仅用于说明上游材料，原创部分适用[保密说明](../NOTICE.md)。
+- 随包归档的是本工作源码、系数表、记录和导出的证明声明。编译器、依赖库工作目录与第三方可执行程序均不随包分发。第三方许可副本仅用于说明上游材料，原创部分适用[公开许可](../NOTICE.md)。

@@ -1,6 +1,6 @@
 # 三次幂二项式多项式的严格系数正性
 
-**匿名研究稿 · 私有保存**　[English review guide](docs/REVIEW.md) · [中文复现说明](docs/REPRODUCIBILITY.md) · [出处与归属](docs/SOURCES.md) · [保密说明](NOTICE.md)
+**匿名研究稿 · 公开复证**　[English review guide](docs/REVIEW.md) · [中文复现说明](docs/REPRODUCIBILITY.md) · [出处与归属](docs/SOURCES.md) · [开源许可](NOTICE.md)
 
 这份工作研究 [孙智伟猜想 1.1(i) 第二句](https://arxiv.org/html/2505.02767v4) 中的多项式
 
@@ -12,6 +12,18 @@ $$
 **主结论**　对每个整数 $n\ge1$，$D_n^{(3)}$ 从 $q$ 到 $q^{2n}$ 的系数全部严格为正，常数项和更高次项为零。**最大指数**　对所有整数 $m\ge4$ 和 $n\ge23$，$D_n^{(m)}$ 的二次项系数严格为负。因此在原问题的整数指数中，3 是使整个序列满足逐系数对数凸性的最大值。
 
 本文未判定 $m=2$，也未处理原猜想第一句中的 $\binom nk^3$。四次幂分解与五次幂反例的来源见英文稿附录 C。研究稿未经过期刊同行评审，未作首创或录用声明。
+
+## 反例、在先工作与复算入口
+
+[两个已知反例的逐项计算](COUNTEREXAMPLES.md)直接否定了“每个整数幂 $m\ge2$ 都成立”的断言。[Qiping Zhou 的五次幂例](https://mathoverflow.net/a/513542)给出 $-499140$，[Shivam Patel 的四次幂分析](https://mathdb.com/p/lbc3ab2b3f1d/sun-s-q-log-convexity-conjecture-for-binomial-sums-and-the-p)在 $n=23$ 给出 $-2999950$。可用标准库执行以下命令。
+
+~~~console
+python -B scripts/counterexamples.py
+~~~
+
+三次幂结论和统一负性已有[在先稿](https://doi.org/10.5281/zenodo.24438493)。本项目提供另一组证书及 Lean 证明。另见[探索笔记](exploration/sun_q_notes.md)与[综合仓库的逐行分类](https://github.com/learnstudystudent/math-physics-proofs/tree/main/formal)。
+
+**English.** This repository gives an alternative proof with checkable coefficients and Lean 4 proof exports. The universal assertion in Sun's Conjecture 1.1(i), second sentence, has published counterexamples. The positive cubic result also has prior proofs. See the [verification guide](docs/REVIEW.md) and [references](docs/SOURCES.md).
 
 ## 阅读和复算
 
@@ -38,4 +50,4 @@ python -B scripts/package.py --verify
 - `artifacts/Sun_cubic_export.zip` 中仅有 `terms.ndjson`，含七个目标定理及其依赖。保留在该路径下即可用 `python -B scripts/check_terms.py` 执行六次核验。仅执行 `--audit-only` 会检查摘要、声明名和公理，不运行内核。
 - 轻量包有自己的 `SHA256SUMS.txt`，不含上述两个压缩文件。完整仓库的清单同时涵盖它们。两种版本均不包含 Git 历史、账号信息、私钥、编译缓存或第三方可执行文件。
 
-请在受控环境中保存文件，ZIP 本身未加密。未经授权请勿公开仓库或上传手稿。OpenAI Codex 的参与范围见英文稿末页。
+原创代码采用 [MIT](LICENSE)，原创论文与图表采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。第三方许可及署名见 [NOTICE](NOTICE.md)。研究使用了 OpenAI Codex，参与范围见英文稿末页。

@@ -4,7 +4,7 @@
 
 ## 1　先核对内容，再复算
 
-完整包有两个压缩文件。轻量包只保留可重新生成证明的输入和记录，大小更适合在受控环境里审阅。ZIP 文件未加密，持有副本即可读取。
+完整包有两个压缩文件。轻量包只保留可重新生成证明的输入和记录，可用于轻量复核。两种包都附有公开许可说明。
 
 ```console
 python -B scripts/package.py --verify
@@ -107,9 +107,9 @@ lake env python -B ../scripts/check_terms.py --file ../fresh.ndjson
 英文稿使用标准 LaTeX 文档类，文献条目内嵌。中文讲解使用 Typst 并从相邻文件读入附录 F 代码。以下命令从根目录执行，输出写入独立文件夹，避免更动随包版本。
 
 ```console
-mkdir private-build
-tectonic -X compile --untrusted --outdir private-build manuscript/sun-cubic.tex
-typst compile manuscript/zh/sun-cubic-zh.typ private-build/sun-cubic-zh.pdf
+mkdir paper-build
+tectonic -X compile --untrusted --outdir paper-build manuscript/sun-cubic.tex
+typst compile manuscript/zh/sun-cubic-zh.typ paper-build/sun-cubic-zh.pdf
 ```
 
 本次英文稿由 Tectonic 0.17.0 的离线缓存编译。中文稿由 Typst 的 Python 包 0.15.2 编译，PDF 记录的排版引擎版本为 0.15.1。中文源文件指定了 New Computer Modern Math、Libertinus Serif、中文宋体、微软雅黑或思源系列字体以及 Consolas。其他字体组合可能改变分页。建议保留现有 PDF 供排版对照。

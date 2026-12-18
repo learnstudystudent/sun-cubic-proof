@@ -1,11 +1,15 @@
-# Confidential research materials
+# Public release and attribution
 
-The manuscript, explanatory notes and original software in this package are provided for private research and confidential assessment. All rights in the original materials are reserved. No open-source or public redistribution licence is granted. Keep copies and review reports private. Seek the rights holder's permission before publication, distribution or sharing outside the authorized review process.
+The permissions below supersede the previous private-use notice for the same original material in the public release. Earlier snapshots may carry historical labels.
 
-Third-party works, tools and libraries retain their respective terms. The exported proof includes dependencies from Lean and Mathlib. The notices here concern the original contributions and do not alter any rights in those dependencies or the cited literature. Upstream notices and sources are listed in [the reference guide](docs/SOURCES.md).
+The original Python programs, Lean sources, verification scripts and supporting build code are distributed under the [MIT License](LICENSE). Original code shown inside a manuscript is also available under MIT.
 
-The text is anonymous. Neither repository ownership nor a commit author specifies authorship of the paper. The use of AI is disclosed in the manuscript.
+The original text of the manuscripts and notes, diagrams, original tables and explanatory documentation, including their editable source files, are distributed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) ([legal text](https://creativecommons.org/licenses/by/4.0/legalcode.en)). For attribution use the work's title, “sun-cubic-proof contributors”, a link to the source revision and the license. Indicate changes to adapted material.
 
-## 保密说明
+Third-party sources, bibliographic metadata, typefaces, libraries, prior results and third-party material embedded in proof exports retain their respective terms. This notice grants rights only in the contributions controlled by this project. See the [upstream notices](docs/third-party/) for Lean, Mathlib and related packages. Proof exports contain declarations of those dependencies as well as project declarations. No third-party executable is included.
 
-本包供私人研究及经授权的保密审阅使用。原创材料保留权利，未授予开源许可或公开分发许可。未经权利人许可，请勿公开、转发或交给第三方服务。导出的证明对象含 Lean 和 Mathlib 的依赖声明，第三方材料沿用各自的许可条件。论文署名待作者确定。
+## 公开许可与署名
+
+本仓库从公开版起取代早期快照中对相同原创材料的保密和保留权利说明。旧版可能仍带有当时的标记。原创程序、Lean 源码及构建脚本采用 [MIT](LICENSE)，原创论文、图表和说明采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hans)。引用时请注明作品标题、项目贡献者、版本链接和所用许可，改编时注明变更。第三方材料和证明对象中的依赖声明沿用上游条款。
+
+论文保留匿名署名。仓库账号是发布者，提交信息不用于认定论文作者。研究和撰写使用了 OpenAI Codex，涉及文献检索、推导、编程、核验和文字编辑。公开材料供复查，不主张首证，尚未经过独立同行评审。请同时引用相关问题、已知反例和定理的原始出处。
